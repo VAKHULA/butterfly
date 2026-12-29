@@ -1,6 +1,7 @@
 @font-face {
-  font-family: 'Departure Mono';
-  src: url(../assets/DepartureMono-Regular.woff2) format('woff2');
+  font-family: 'Fraunces';
+  src: url(../assets/Fraunces.woff2) format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -11,23 +12,9 @@
 }
 
 body {
-  position: relative;
-  color: #fff;
-  background: #19171a;
-  font-family: 'Departure Mono', ui-monospace, monospace;
-}
-
-/* The jungle stays in place while the text scrolls over it. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: url(../assets/jungle.webp) no-repeat calc(100% + 2rem) center;
-}
-
-main {
-  width: 97vw;
+  color: #f6fbea;
+  background: #12362d;
+  font-family: 'Fraunces', Georgia, serif;
 }
 
 .section {
@@ -35,7 +22,12 @@ main {
   align-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  font-size: clamp(1.5rem, 5vw, 3rem);
+  padding: 0 clamp(1.5rem, 9vw, 10rem);
+  font-size: clamp(1.75rem, 4.4vw, 4.25rem);
+  font-weight: 420;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-shadow: 0 0 1.2em #06201aaa, 0 0.04em 0.3em #06201a99;
 }
 
 .section:nth-child(even) {
@@ -43,100 +35,113 @@ main {
 }
 
 .section p {
-  width: 50%;
-  padding: 1rem;
+  width: 46%;
 }
 
-.site-footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  padding: 1rem;
-  font-size: 0.75rem;
+main {
+  position: relative;
+  z-index: 3;
 }
 
-.site-footer a {
-  color: inherit;
-}
-
-/* Above the text, but clicks and scrolling pass through. */
-.scene {
+/* These layers stay on the screen while the text scrolls over them:
+   the forest, the butterfly, and the nearest leaves in front of it. */
+.jungle,
+.scene,
+.front {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  height: 100lvh; /* does not change when a phone hides its address bar */
   overflow: hidden;
   pointer-events: none;
 }
 
-.blob {
+.jungle {
+  z-index: -1;
+}
+
+.scene {
+  z-index: 1;
+}
+
+.front {
+  z-index: 2;
+}
+
+.jungle canvas,
+.front canvas {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.7;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform;
 }
 
-.blob1 {
-  width: 300px;
-  height: 300px;
-  background: rgba(255, 62, 157, 0.5);
-  top: -50px;
-  left: -50px;
-  animation: float1 15s ease-in-out infinite alternate;
+.front canvas {
+  filter: blur(6px);
 }
 
-.blob2 {
-  width: 250px;
-  height: 250px;
-  background: rgba(11, 255, 249, 0.5);
-  bottom: -50px;
-  left: -50px;
-  animation: float2 18s ease-in-out infinite alternate;
+/* Sunlight between the crowns */
+.rays {
+  position: absolute;
+  inset: -10%;
+  background: conic-gradient(
+    from 128deg at 56% 0%,
+    transparent 0deg,
+    #f4ffc830 9deg,
+    transparent 15deg,
+    #f4ffc81c 24deg,
+    #f4ffc842 31deg,
+    transparent 39deg,
+    #f4ffc82c 52deg,
+    transparent 58deg,
+    #f4ffc83a 71deg,
+    transparent 80deg,
+    #f4ffc820 90deg,
+    transparent 101deg
+  );
+  filter: blur(12px);
+  mask-image: radial-gradient(circle at 56% 0%, #000 20%, transparent 90%);
+  transform-origin: 56% 0%;
+  animation: shine 10s ease-in-out infinite alternate;
 }
 
-.blob3 {
-  width: 200px;
-  height: 200px;
-  background: rgba(191, 64, 255, 0.5);
-  bottom: 30%;
-  right: 20%;
-  animation: float3 12s ease-in-out infinite alternate;
+@keyframes shine {
+  from { opacity: 0.65; transform: rotate(-2.5deg); }
+  to { opacity: 1; transform: rotate(2.5deg); }
 }
 
-@keyframes float1 {
-  to { transform: translate(80px, 60px); }
+/* Mist that slowly goes from side to side */
+.mist {
+  position: absolute;
+  inset: 0 -20%;
+  background:
+    radial-gradient(45% 16% at 30% 62%, #a9d8bd2e, transparent),
+    radial-gradient(50% 14% at 72% 78%, #a9d8bd26, transparent),
+    radial-gradient(38% 12% at 55% 40%, #cfeecb1c, transparent);
+  animation: drift 20s ease-in-out infinite alternate;
 }
 
-@keyframes float2 {
-  to { transform: translate(100px, -70px); }
+@keyframes drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
 }
 
-@keyframes float3 {
-  to { transform: translate(-90px, 50px); }
-}
-
-/* Portrait screens: text at the top, jungle at the bottom, butterfly between. */
+/* Portrait screens: the text is at the top, the butterfly is under it. */
 @media (max-aspect-ratio: 1/1) {
-  body::before {
-    top: auto;
-    height: 148vw; /* the picture's height at this width */
-    background-position: right -2rem bottom;
-    background-size: 130vw auto;
-    mask-image: linear-gradient(transparent, #000 25%);
-  }
-
   .section {
     align-items: flex-start;
-    font-size: clamp(1.5rem, 7vw, 3rem);
+    font-size: clamp(1.9rem, 8.4vw, 4rem);
   }
 
   .section p {
     width: 100%;
-    padding-top: 12vh;
+    padding-top: 16vh;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blob {
+  .rays,
+  .mist {
     animation: none;
   }
 }

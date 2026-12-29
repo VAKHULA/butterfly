@@ -5,34 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Butterfly</title>
-  <meta name="description" content="A 3D butterfly that flies between sections as you scroll">
+  <meta name="description" content="A blue butterfly flies through a rainforest as you scroll">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vakhula.github.io/butterfly/">
   <meta property="og:title" content="Butterfly">
-  <meta property="og:description" content="A 3D butterfly that flies between sections as you scroll">
+  <meta property="og:description" content="A blue butterfly flies through a rainforest as you scroll">
   <meta property="og:image" content="https://vakhula.github.io/butterfly/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A blue butterfly with open wings in front of jungle leaves">
+  <meta property="og:image:alt" content="A blue morpho butterfly in a misty rainforest with big green leaves and pink orchids">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='19' font-size='20'>🦋</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.min.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.min.js"
       }
     }
   </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <!-- js/jungle.js paints the forest on these canvases -->
+  <div class="jungle" aria-hidden="true">
+    <canvas data-layer="far"></canvas>
+    <div class="rays"></div>
+    <canvas data-layer="middle"></canvas>
+    <div class="mist"></div>
+  </div>
+
   <!-- js/main.js adds the canvas with the butterfly here -->
-  <div id="scene" class="scene" aria-hidden="true">
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-    <div class="blob blob3"></div>
+  <div id="scene" class="scene" aria-hidden="true"></div>
+
+  <div class="front" aria-hidden="true">
+    <canvas data-layer="near"></canvas>
   </div>
 
   <main>
@@ -49,12 +56,5 @@
       <p>From Zero to Awesome:<br>One Line at a Time.</p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>
-      <a href="https://sketchfab.com/3d-models/animated-butterfly-d4fbcbaab845402999f30c5aa75851e6">Animated Butterfly</a>
-      by Artistic_side, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-    </p>
-  </footer>
 </body>
 </html>
