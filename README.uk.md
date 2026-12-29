@@ -6,6 +6,8 @@
 
 Чистий HTML, CSS і один JavaScript-модуль. [three.js](https://threejs.org) підключено з CDN, збирання немає: Yarn потрібен лише для локального dev-сервера.
 
+**Натхнення:** [цей пен](https://codepen.io/vakhula/pen/dPGPVKe) на CodePen
+
 ```
 index.html     сторінка та import map з версією three.js
 css/style.css  усі стилі

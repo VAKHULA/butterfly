@@ -6,6 +6,8 @@ A 3D butterfly flaps its wings in the jungle and flies to a new spot each time y
 
 Plain HTML, CSS and one JavaScript module. [three.js](https://threejs.org) comes from a CDN and there is no build step: Yarn is only used for the local dev server.
 
+**Inspired by:** [this pen](https://codepen.io/vakhula/pen/dPGPVKe) on CodePen
+
 ```
 index.html     page and the import map with the three.js version
 css/style.css  all styles
