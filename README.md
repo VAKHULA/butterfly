@@ -6,6 +6,14 @@ A 3D butterfly flaps its wings in the jungle and flies to a new spot each time y
 
 Plain HTML, CSS and one JavaScript module. [three.js](https://threejs.org) comes from a CDN and there is no build step: Yarn is only used for the local dev server.
 
+<p align="center">
+  <a href="https://vakhula.github.io/butterfly/">
+    <img src="butterfly.webp" alt="A blue butterfly flies between sections of a jungle page as it scrolls: open the live version" width="100%">
+  </a>
+</p>
+
+**Live preview:** https://vakhula.github.io/butterfly/
+
 **Inspired by:** [this pen](https://codepen.io/vakhula/pen/dPGPVKe) on CodePen
 
 ```
@@ -13,6 +21,8 @@ index.html     page and the import map with the three.js version
 css/style.css  all styles
 js/main.js     3D scene, wing animation and flights
 assets/        butterfly model, jungle picture, font
+butterfly.webp looped animation for this README
+preview.jpg    picture for link previews
 404.html       "page not found" page
 package.json   dev server (five-server)
 .nvmrc         Node.js version (26)
@@ -57,11 +67,11 @@ It opens `http://localhost:5500` and reloads the page every time you save a file
 
 ## Publish
 
-Once: on GitHub, open Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save. On the free plan the repository has to be public.
+GitHub Pages publishes the `main` branch: every push updates the site in about a minute.
 
-The site goes live at `https://vakhula.github.io/butterfly/` in about a minute. After that, every push to `main` updates it.
+In a copy of this repository, turn it on once: Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
 
-If the repository has a different name or the site gets its own domain, change the `/butterfly/` links in `404.html`.
+If the repository has a different name or the site gets its own domain, change the `/butterfly/` links in `404.html` and the `og:` addresses in `index.html`.
 
 ## Credits
 

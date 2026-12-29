@@ -6,6 +6,14 @@
 
 Чистий HTML, CSS і один JavaScript-модуль. [three.js](https://threejs.org) підключено з CDN, збирання немає: Yarn потрібен лише для локального dev-сервера.
 
+<p align="center">
+  <a href="https://vakhula.github.io/butterfly/">
+    <img src="butterfly.webp" alt="Синій метелик перелітає між секціями сторінки з джунглями під час прокручування: відкрити живу версію" width="100%">
+  </a>
+</p>
+
+**Превʼю:** https://vakhula.github.io/butterfly/
+
 **Натхнення:** [цей пен](https://codepen.io/vakhula/pen/dPGPVKe) на CodePen
 
 ```
@@ -13,6 +21,8 @@ index.html     сторінка та import map з версією three.js
 css/style.css  усі стилі
 js/main.js     3D-сцена, помахи крил і перельоти
 assets/        модель метелика, картинка джунглів, шрифт
+butterfly.webp зациклена анімація для цього README
+preview.jpg    картинка для превʼю посилань
 404.html       сторінка «не знайдено»
 package.json   dev-сервер (five-server)
 .nvmrc         версія Node.js (26)
@@ -57,11 +67,11 @@ yarn dev
 
 ## Публікація
 
-Один раз: на GitHub відкрийте Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save. На безкоштовному тарифі репозиторій має бути публічним.
+GitHub Pages публікує гілку `main`: кожен push оновлює сайт приблизно за хвилину.
 
-Сайт зʼявиться на `https://vakhula.github.io/butterfly/` приблизно за хвилину. Далі його оновлює кожен push у `main`.
+У копії цього репозиторію ввімкніть це один раз: Settings → Pages → *Deploy from a branch* → `main` → `/ (root)` → Save.
 
-Якщо репозиторій називається інакше або сайт має власний домен, змініть посилання `/butterfly/` у `404.html`.
+Якщо репозиторій називається інакше або сайт має власний домен, змініть посилання `/butterfly/` у `404.html` і адреси `og:` в `index.html`.
 
 ## Автори
 
