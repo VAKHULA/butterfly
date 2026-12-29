@@ -1,0 +1,142 @@
+@font-face {
+  font-family: 'Departure Mono';
+  src: url(../assets/DepartureMono-Regular.woff2) format('woff2');
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  color: #fff;
+  background: #19171a;
+  font-family: 'Departure Mono', ui-monospace, monospace;
+}
+
+/* The jungle stays in place while the text scrolls over it. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(../assets/jungle.webp) no-repeat calc(100% + 2rem) center;
+}
+
+main {
+  width: 97vw;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+.section:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.section p {
+  width: 50%;
+  padding: 1rem;
+}
+
+.site-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 1rem;
+  font-size: 0.75rem;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+/* Above the text, but clicks and scrolling pass through. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.7;
+}
+
+.blob1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 62, 157, 0.5);
+  top: -50px;
+  left: -50px;
+  animation: float1 15s ease-in-out infinite alternate;
+}
+
+.blob2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(11, 255, 249, 0.5);
+  bottom: -50px;
+  left: -50px;
+  animation: float2 18s ease-in-out infinite alternate;
+}
+
+.blob3 {
+  width: 200px;
+  height: 200px;
+  background: rgba(191, 64, 255, 0.5);
+  bottom: 30%;
+  right: 20%;
+  animation: float3 12s ease-in-out infinite alternate;
+}
+
+@keyframes float1 {
+  to { transform: translate(80px, 60px); }
+}
+
+@keyframes float2 {
+  to { transform: translate(100px, -70px); }
+}
+
+@keyframes float3 {
+  to { transform: translate(-90px, 50px); }
+}
+
+/* Portrait screens: text at the top, jungle at the bottom, butterfly between. */
+@media (max-aspect-ratio: 1/1) {
+  body::before {
+    top: auto;
+    height: 148vw; /* the picture's height at this width */
+    background-position: right -2rem bottom;
+    background-size: 130vw auto;
+    mask-image: linear-gradient(transparent, #000 25%);
+  }
+
+  .section {
+    align-items: flex-start;
+    font-size: clamp(1.5rem, 7vw, 3rem);
+  }
+
+  .section p {
+    width: 100%;
+    padding-top: 12vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
